@@ -1,0 +1,30 @@
+{
+  "type": "module",
+  "name": "kambaz-node-server-app",
+  "version": "1.0.0",
+  "description": "Node.js HTTP web server for kambaz",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DhruhiPatel/kambaz-node-server-app.git"
+  },
+  "keywords": [
+    "Node",
+    "Webdevelopment"
+  ],
+  "author": "Dhruhi Patel",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DhruhiPatel/kambaz-node-server-app/issues"
+  },
+  "homepage": "https://github.com/DhruhiPatel/kambaz-node-server-app#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "uuid": "^13.0.0"
+  }
+}
