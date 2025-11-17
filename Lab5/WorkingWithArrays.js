@@ -71,12 +71,29 @@ export default function WorkingWithArrays(app) {
     });
     res.sendStatus(200);
   };
-  app.put("/lab5/todos/:id", updateTodo);
-  app.get("/lab5/todos/:id/title/:title", updateTodoTitle);
-  app.delete("/lab5/todos/:id", deleteTodo);
-  app.get("/lab5/todos/:id/delete", removeTodo);
+  const updateTodoCompleted = (req, res) => {
+    const { id, completed } = req.params;
+    const todo = todos.find((t) => t.id === parseInt(id));
+    todo.completed = completed === "true";
+    res.json(todos);
+  };
+  const updateTodoDescription = (req, res) => {
+    const { id, description } = req.params;
+    const todo = todos.find((t) => t.id === parseInt(id));
+    todo.description = description;
+    res.json(todos);
+  };
   app.get("/lab5/todos", getTodos);
    app.get("/lab5/todos/create", createNewTodo);
+
+  app.put("/lab5/todos/:id", updateTodo);
+  app.get("/lab5/todos/:id/title/:title", updateTodoTitle);
+  app.get("/lab5/todos/:id/completed/:completed", updateTodoCompleted); 
+  app.get("/lab5/todos/:id/description/:description", updateTodoDescription); 
+
+  app.delete("/lab5/todos/:id", deleteTodo);
+  app.get("/lab5/todos/:id/delete", removeTodo);
+  
      app.post("/lab5/todos", postNewTodo);
    app.get("/lab5/todos/:id", getTodoById);
 };

@@ -3,6 +3,12 @@ const assignment = {
   description: "Create a NodeJS server with ExpressJS",
   due: "2021-10-10", completed: false, score: 0,
 };
+const moduleObject = {
+  id: "M101",
+  name: "React Module",
+  description: "Introduction to React Components",
+  course: "CS5610",
+};
 export default function WorkingWithObjects(app) {
   const getAssignment = (req, res) => {
     res.json(assignment);
@@ -15,8 +21,44 @@ export default function WorkingWithObjects(app) {
    assignment.title = newTitle;
    res.json(assignment);
  };
+ const setAssignmentScore = (req, res) => {
+    const { newScore } = req.params;
+    assignment.score = Number(newScore);
+    res.json(assignment);
+  };
+  const setAssignmentCompleted = (req, res) => {
+    const { completed } = req.params;
+    assignment.completed = completed === "true";
+    res.json(assignment);
+  };
+  const getModule = (req, res) => {
+    res.json(moduleObject);
+  };
+
+  const getModuleName = (req, res) => {
+    res.json(moduleObject.name);
+  };
+
+  const setModuleName = (req, res) => {
+    const { newName } = req.params;
+    moduleObject.name = newName;
+    res.json(moduleObject);
+  };
+
+  const setModuleDescription = (req, res) => {
+    const { newDesc } = req.params;
+    moduleObject.description = newDesc;
+    res.json(moduleObject);
+  };
   app.get("/lab5/assignment/title", getAssignmentTitle);
   app.get("/lab5/assignment", getAssignment);
    app.get("/lab5/assignment/title/:newTitle", setAssignmentTitle);
+   app.get("/lab5/assignment/score/:newScore", setAssignmentScore);
+  app.get("/lab5/assignment/completed/:completed", setAssignmentCompleted);
+
+  app.get("/lab5/module", getModule); 
+  app.get("/lab5/module/name", getModuleName); 
+  app.get("/lab5/module/name/:newName", setModuleName); 
+  app.get("/lab5/module/description/:newDesc", setModuleDescription); 
 
 };
