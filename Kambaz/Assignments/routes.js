@@ -1,44 +1,40 @@
 import AssignmentsDao from "./dao.js";
 
-export default function AssignmentsRoutes(app, db) {
-  const dao = AssignmentsDao(db);
+export default function AssignmentsRoutes(app) {
+  const dao = AssignmentsDao();
 
-  const findAssignmentsForCourse = (req, res) => {
+  const findAssignmentsForCourse = async (req, res) => {
     const { courseId } = req.params;
-    const assignments = dao.findAssignmentsForCourse(courseId);
+    const assignments = await dao.findAssignmentsForCourse(courseId);
     res.json(assignments);
   };
 
-  const findAssignmentById = (req, res) => {
+  const findAssignmentById = async (req, res) => {
     const { assignmentId } = req.params;
-    const assignment = dao.findAssignmentById(assignmentId);
+    const assignment = await dao.findAssignmentById(assignmentId);
     res.json(assignment);
   };
 
-  const createAssignment = (req, res) => {
+  const createAssignment = async (req, res) => {
     const { courseId } = req.params;
-    const assignment = {
-      ...req.body,
-      course: courseId,
-    };
-    const newA = dao.createAssignment(assignment);
-    res.json(newA);
+    const assignment = await dao.createAssignment(courseId, req.body);
+    res.json(assignment);
   };
 
-  const updateAssignment = (req, res) => {
+  const updateAssignment = async (req, res) => {
     const { assignmentId } = req.params;
     const updates = req.body;
-    const updated = dao.updateAssignment(assignmentId, updates);
+    const updated = await dao.updateAssignment(assignmentId, updates);
     res.json(updated);
   };
 
-  const deleteAssignment = (req, res) => {
+  const deleteAssignment = async (req, res) => {
     const { assignmentId } = req.params;
-    const status = dao.deleteAssignment(assignmentId);
+    const status = await dao.deleteAssignment(assignmentId);
     res.json(status);
   };
 
-  // routes
+  // Routes
   app.get("/api/courses/:courseId/assignments", findAssignmentsForCourse);
   app.get("/api/assignments/:assignmentId", findAssignmentById);
   app.post("/api/courses/:courseId/assignments", createAssignment);
