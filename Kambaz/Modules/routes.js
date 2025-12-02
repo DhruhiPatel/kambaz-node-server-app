@@ -21,7 +21,7 @@ export default function ModulesRoutes(app, db) {
  
   const deleteModule = async(req, res) => {
     const {courseId, moduleId } = req.params;
-    const status = await ModulesDao.deleteModule(courseId, moduleId);
+    const status = await dao.deleteModule(courseId, moduleId);
     res.send(status);
   };
  
