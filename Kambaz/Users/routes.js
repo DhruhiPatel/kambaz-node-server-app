@@ -37,10 +37,21 @@ const dao = UsersDao(db);
   };
  
   const signout = (req, res) => {
-     req.session.destroy();
+  if (req.session) {
+    req.session.destroy((err) => {
+      if (err) {
+        console.error("Session destroy error:", err);
+        res.sendStatus(500);
+      } else {
+        res.sendStatus(200);
+      }
+    });
+  } else {
     res.sendStatus(200);
-   };
-  const profile = (req, res) => {
+  }
+};
+
+  const profile = async(req, res) => {
     const currentUser = req.session["currentUser"];
     if (!currentUser) {
       res.sendStatus(401);
